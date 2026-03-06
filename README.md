@@ -1,27 +1,24 @@
 # README
 
-This README would normally document whatever steps are necessary to get the
-application up and running.
+This service acts as the desktop web frontend for TaskMan, a lightweight task manager.
 
-Things you may want to cover:
+## 
 
-* Ruby version
+It follows the Rails Way of development and setup, and my intent was to create a container-first setup for interop with the companion, backend service.
 
-* System dependencies
+## Setup
 
-* Configuration
+1. If you are new to Ruby/Rails, read [Getting Started with Rails](https://guides.rubyonrails.org/getting_started.html)
+1. [Install Ruby on Rails](https://guides.rubyonrails.org/install_ruby_on_rails.html)
 
-* Database creation
+## Running in development
 
-* Database initialization
+    bin/setup
+    bin/rails server
 
-* How to run the test suite
+## Testing
 
-* Services (job queues, cache servers, search engines, etc.)
-
-* Deployment instructions
-
-* ...
+    bin/rails test
 
 ## Architecture Decisions
 
