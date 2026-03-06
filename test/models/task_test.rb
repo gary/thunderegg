@@ -2,10 +2,12 @@ require "test_helper"
 
 class TaskTest < ActiveSupport::TestCase
   setup do
-    @task = nil
+    @task = Task.new
   end
 
-  test "fail" do
-    flunk
+  test "presence validation" do
+    @task.body = nil
+
+    assert_not @task.valid?
   end
 end
