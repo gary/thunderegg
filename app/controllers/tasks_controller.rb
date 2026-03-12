@@ -3,7 +3,7 @@ class TasksController < ApplicationController
 
   # GET /tasks
   def index
-    @tasks = Task.all
+    @tasks = TasksApi.new.tasks.map { |t| Task.new.from_json(t.to_json) }
   end
 
   # GET /tasks/1
@@ -24,9 +24,9 @@ class TasksController < ApplicationController
     @task = Task.new(task_params)
 
     if @task.valid?
-      task = TasksApi.create_task(task_params)
+      task = Task.new.from_json(TasksApi.new.create_task(**task_params.to_h).to_json)
 
-      redirect_to @task, notice: "Task was successfully created."
+      redirect_to task, notice: "Task was successfully created."
     else
       render :new, status: :unprocessable_content
     end

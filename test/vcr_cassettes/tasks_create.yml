@@ -1,0 +1,54 @@
+---
+http_interactions:
+- request:
+    method: post
+    uri: http://localhost:3001/tasks?task%5Bbody%5D=valid%20param
+    body:
+      encoding: UTF-8
+      string: ''
+    headers:
+      Accept-Encoding:
+      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
+      Accept:
+      - "*/*"
+      User-Agent:
+      - Ruby
+  response:
+    status:
+      code: 201
+      message: Created
+    headers:
+      X-Frame-Options:
+      - SAMEORIGIN
+      X-Xss-Protection:
+      - '0'
+      X-Content-Type-Options:
+      - nosniff
+      X-Permitted-Cross-Domain-Policies:
+      - none
+      Referrer-Policy:
+      - strict-origin-when-cross-origin
+      Location:
+      - http://localhost:3001/tasks/17
+      Content-Type:
+      - application/json; charset=utf-8
+      Vary:
+      - Accept
+      Etag:
+      - W/"cdd090078647805b7f961d249fd387cf"
+      Cache-Control:
+      - max-age=0, private, must-revalidate
+      X-Request-Id:
+      - 7e843da2-d00d-4f99-a76e-899ef9b7b8b7
+      X-Runtime:
+      - '0.031815'
+      Server-Timing:
+      - start_processing.action_controller;dur=0.01, sql.active_record;dur=8.80, start_transaction.active_record;dur=0.00,
+        transaction.active_record;dur=4.60, process_action.action_controller;dur=30.70
+      Content-Length:
+      - '110'
+    body:
+      encoding: UTF-8
+      string: '{"id":17,"body":"valid param","created_at":"2026-03-13T17:22:28.839Z","updated_at":"2026-03-13T17:22:28.839Z"}'
+  recorded_at: Fri, 13 Mar 2026 17:22:28 GMT
+recorded_with: VCR 6.4.0

@@ -1,6 +1,10 @@
 require "test_helper"
 
+require "support/response_recording"
+
 class TasksApiTest < ActiveSupport::TestCase
+  include ResponseRecording
+
   setup do
     @api = TasksApi.new
     @tasks = <<~JSON
@@ -12,29 +16,13 @@ class TasksApiTest < ActiveSupport::TestCase
   end
 
   test "create_task" do
-    task = <<~JSON
-      {
-         "id":1,
-         "body":"valid param",
-         "created_at":"2026-03-11T15:51:29.183Z",
-         "updated_at":"2026-03-11T15:51:29.183Z"
-      }
-   JSON
+    VCR.use_cassette("tasks_create") do
+      response = @api.create_task(**{ body: "valid param" })
 
-    stub_request(:post, "http://localhost:3001/tasks").
-      with(
-        body: "valid param",
-        headers: {
-          "Accept"=>"*/*",
-          "Accept-Encoding"=>"gzip;q=1.0,deflate;q=0.6,identity;q=0.3",
-          "User-Agent"=>"Ruby"
-        }).
-      to_return(status: 200,
-        body: task,
-        headers: {})
-
-    response = @api.create_task(body: "valid param")
-
-    assert_equal task, response.body
+      assert_kind_of Numeric, response["id"]
+      assert_equal "valid param", response["body"]
+      assert response.key?("created_at")
+      assert response.key?("updated_at")
+    end
   end
 end

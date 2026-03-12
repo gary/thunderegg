@@ -6,7 +6,7 @@ class TasksApi
     self.class.get("/tasks")
   end
 
-  def create_task(**kwargs)
-    self.class.post("/tasks", kwargs)
+  def create_task(**attrs)
+    self.class.post("/tasks", query: { task: attrs })
   end
 end
