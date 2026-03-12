@@ -1,12 +1,12 @@
 class TasksApi
   include HTTParty
-  base_uri "siphon"
-
-  def initialize(service, page)
-    @options = { query: { site: service, page: page } }
-  end
+  base_uri "http://localhost:3001"
 
   def tasks
-    self.class.get("/tasks", @options)
+    self.class.get("/tasks")
+  end
+
+  def create_task(**kwargs)
+    self.class.post("/tasks", kwargs)
   end
 end

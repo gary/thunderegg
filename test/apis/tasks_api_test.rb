@@ -1,10 +1,8 @@
 require "test_helper"
 
 class TasksApiTest < ActiveSupport::TestCase
-  # include HTTParty::StubResponse
-
   setup do
-    @api = TasksApi.new("bill", "joe")
+    @api = TasksApi.new
     @tasks = <<~JSON
         [
           { "description": "party" },
@@ -13,18 +11,30 @@ class TasksApiTest < ActiveSupport::TestCase
       JSON
   end
 
-  test "fail" do
-    stub_request(:get, "http://siphon/tasks?page=joe&site=bill").
+  test "create_task" do
+    task = <<~JSON
+      {
+         "id":1,
+         "body":"valid param",
+         "created_at":"2026-03-11T15:51:29.183Z",
+         "updated_at":"2026-03-11T15:51:29.183Z"
+      }
+   JSON
+
+    stub_request(:post, "http://localhost:3001/tasks").
       with(
+        body: "valid param",
         headers: {
-          'Accept'=>'*/*',
-          'Accept-Encoding'=>'gzip;q=1.0,deflate;q=0.6,identity;q=0.3',
-          'User-Agent'=>'Ruby'
+          "Accept"=>"*/*",
+          "Accept-Encoding"=>"gzip;q=1.0,deflate;q=0.6,identity;q=0.3",
+          "User-Agent"=>"Ruby"
         }).
-      to_return(status: 200, body: "", headers: {})
+      to_return(status: 200,
+        body: task,
+        headers: {})
 
-    # stub_request(:get, "http://siphon/tasks").to_return(@tasks)
+    response = @api.create_task(body: "valid param")
 
-    assert_equal "NO", @api.tasks
+    assert_equal task, response.body
   end
 end
