@@ -15,9 +15,9 @@ class TasksApiTest < ActiveSupport::TestCase
       JSON
   end
 
-  test "create_task" do
+  test "create" do
     VCR.use_cassette("tasks_create") do
-      response = @api.create_task(**{ body: "valid param" })
+      response = @api.create(**{ body: "valid param" })
 
       assert_kind_of Numeric, response["id"]
       assert_equal "valid param", response["body"]
