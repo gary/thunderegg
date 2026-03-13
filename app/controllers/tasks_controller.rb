@@ -34,7 +34,8 @@ class TasksController < ApplicationController
 
   # PATCH/PUT /tasks/1
   def update
-    if @task.update(task_params)
+    if @task.valid?
+      @task = Tasks::Update.call(task_params.merge(id: @task.id))
       redirect_to @task, notice: "Task was successfully updated.", status: :see_other
     else
       render :edit, status: :unprocessable_content
@@ -50,7 +51,7 @@ class TasksController < ApplicationController
   private
     # Use callbacks to share common setup or constraints between actions.
     def set_task
-      @task = Task.find(params.expect(:id))
+      @task = Tasks::Show.call(params.expect(:id))
     end
 
     # Only allow a list of trusted parameters through.

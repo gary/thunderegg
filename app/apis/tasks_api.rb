@@ -9,4 +9,14 @@ class TasksApi
   def create(**attrs)
     self.class.post("/tasks", query: { task: attrs })
   end
+
+  def show(id)
+    self.class.get("/tasks/#{id}")
+  end
+
+  def update(**attrs)
+    id = attrs.fetch(:id)
+
+    self.class.put("/tasks/#{id}", query: { task: attrs })
+  end
 end

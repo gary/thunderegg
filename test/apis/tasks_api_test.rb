@@ -25,4 +25,30 @@ class TasksApiTest < ActiveSupport::TestCase
       assert response.key?("updated_at")
     end
   end
+
+  test "show" do
+    VCR.use_cassette("tasks_show") do
+      response = @api.show(1)
+
+      assert_kind_of Numeric, response["id"]
+      assert_equal "foo", response["body"]
+      assert response.key?("created_at")
+      assert response.key?("updated_at")
+    end
+  end
+
+  test "update" do
+    VCR.use_cassette("tasks_update") do
+      orig = @api.show(1)
+
+      assert_equal "foo", orig["body"]
+
+      response = @api.update(**{ id: 1, body: "oof" })
+
+      assert_equal 1, response["id"]
+      assert_equal "oof", response["body"]
+      assert response.key?("created_at")
+      assert response.key?("updated_at")
+    end
+  end
 end

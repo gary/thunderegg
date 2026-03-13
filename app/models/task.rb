@@ -8,4 +8,8 @@ class Task
     # validates_presence_of :body
     record.errors.add attr, "is required" unless value
   end
+
+  def persisted?
+    id.present?
+  end
 end

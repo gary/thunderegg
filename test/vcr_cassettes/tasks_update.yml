@@ -1,0 +1,102 @@
+---
+http_interactions:
+- request:
+    method: get
+    uri: http://localhost:3001/tasks/1
+    body:
+      encoding: US-ASCII
+      string: ''
+    headers:
+      Accept-Encoding:
+      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
+      Accept:
+      - "*/*"
+      User-Agent:
+      - Ruby
+  response:
+    status:
+      code: 200
+      message: OK
+    headers:
+      X-Frame-Options:
+      - SAMEORIGIN
+      X-Xss-Protection:
+      - '0'
+      X-Content-Type-Options:
+      - nosniff
+      X-Permitted-Cross-Domain-Policies:
+      - none
+      Referrer-Policy:
+      - strict-origin-when-cross-origin
+      Content-Type:
+      - application/json; charset=utf-8
+      Vary:
+      - Accept
+      Etag:
+      - W/"461a366379afb101df1043dfdc12ac42"
+      Cache-Control:
+      - max-age=0, private, must-revalidate
+      X-Request-Id:
+      - d0bf1609-8477-4845-b074-e8eb6c3c1d4c
+      X-Runtime:
+      - '0.002479'
+      Server-Timing:
+      - start_processing.action_controller;dur=0.01, sql.active_record;dur=0.40, instantiation.active_record;dur=0.03,
+        process_action.action_controller;dur=1.35
+      Content-Length:
+      - '101'
+    body:
+      encoding: UTF-8
+      string: '{"id":1,"body":"foo","created_at":"2026-03-13T18:19:29.369Z","updated_at":"2026-03-13T21:07:37.980Z"}'
+  recorded_at: Fri, 13 Mar 2026 21:10:37 GMT
+- request:
+    method: put
+    uri: http://localhost:3001/tasks/1?task%5Bbody%5D=oof&task%5Bid%5D=1
+    body:
+      encoding: UTF-8
+      string: ''
+    headers:
+      Accept-Encoding:
+      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
+      Accept:
+      - "*/*"
+      User-Agent:
+      - Ruby
+  response:
+    status:
+      code: 200
+      message: OK
+    headers:
+      X-Frame-Options:
+      - SAMEORIGIN
+      X-Xss-Protection:
+      - '0'
+      X-Content-Type-Options:
+      - nosniff
+      X-Permitted-Cross-Domain-Policies:
+      - none
+      Referrer-Policy:
+      - strict-origin-when-cross-origin
+      Content-Type:
+      - application/json; charset=utf-8
+      Vary:
+      - Accept
+      Etag:
+      - W/"5c1b9e4eba1be5efa49efc7a86741083"
+      Cache-Control:
+      - max-age=0, private, must-revalidate
+      X-Request-Id:
+      - ee2708bc-9dd2-4c9d-970c-4099ed879e26
+      X-Runtime:
+      - '0.008002'
+      Server-Timing:
+      - start_processing.action_controller;dur=0.01, sql.active_record;dur=4.44, instantiation.active_record;dur=0.03,
+        start_transaction.active_record;dur=0.00, transaction.active_record;dur=4.21,
+        process_action.action_controller;dur=6.79
+      Content-Length:
+      - '101'
+    body:
+      encoding: UTF-8
+      string: '{"body":"oof","id":1,"created_at":"2026-03-13T18:19:29.369Z","updated_at":"2026-03-13T21:10:37.605Z"}'
+  recorded_at: Fri, 13 Mar 2026 21:10:37 GMT
+recorded_with: VCR 6.4.0
