@@ -44,7 +44,7 @@ class TasksController < ApplicationController
 
   # DELETE /tasks/1
   def destroy
-    @task.destroy!
+    Tasks::Delete.call(@task.id)
     redirect_to tasks_path, notice: "Task was successfully destroyed.", status: :see_other
   end
 
