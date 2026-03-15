@@ -19,4 +19,8 @@ class TasksApi
 
     self.class.put("/tasks/#{id}", query: { task: attrs })
   end
+
+  def delete(id)
+    self.class.delete("/tasks/#{id}")
+  end
 end

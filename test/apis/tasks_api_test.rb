@@ -51,4 +51,17 @@ class TasksApiTest < ActiveSupport::TestCase
       assert response.key?("updated_at")
     end
   end
+
+  test "delete" do
+    VCR.use_cassette("tasks_delete") do
+      orig = @api.show(3)
+
+      assert_equal "New task", orig["body"]
+
+      response = @api.delete(3)
+
+      assert_equal 204, response.code
+      assert_nil response.body
+    end
+  end
 end
