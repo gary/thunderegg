@@ -1,4 +1,4 @@
-class TasksApi
+class Tasks::RestApi
   include HTTParty
   base_uri "http://localhost:3001"
 

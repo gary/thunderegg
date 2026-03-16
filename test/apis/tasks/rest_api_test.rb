@@ -2,11 +2,11 @@ require "test_helper"
 
 require "support/response_recording"
 
-class TasksApiTest < ActiveSupport::TestCase
+class Tasks::RestApiTest < ActiveSupport::TestCase
   include ResponseRecording
 
   setup do
-    @api = TasksApi.new
+    @api = Tasks::RestApi.new
     @tasks = <<~JSON
         [
           { "description": "party" },

@@ -1,7 +1,7 @@
 class Tasks::ListAll < ApplicationService
   attr_reader :api
 
-  def initialize(api: TasksApi.new)
+  def initialize(api: Tasks::RestApi.new)
     @api = api
   end
 

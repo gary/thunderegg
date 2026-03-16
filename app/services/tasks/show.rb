@@ -1,7 +1,7 @@
 class Tasks::Show < ApplicationService
   attr_reader :api, :id
 
-  def initialize(id, api: TasksApi.new)
+  def initialize(id, api: Tasks::RestApi.new)
     @api = api
     @id = id
   end

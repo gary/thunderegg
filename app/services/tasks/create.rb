@@ -1,7 +1,7 @@
 class Tasks::Create < ApplicationService
   attr_reader :api, :params
 
-  def initialize(params, api: TasksApi.new)
+  def initialize(params, api: Tasks::RestApi.new)
     @api = api
     @params = params
   end
