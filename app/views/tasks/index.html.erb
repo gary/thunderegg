@@ -14,3 +14,14 @@
 </div>
 
 <%= link_to "New task", new_task_path %>
+
+<%= form_with url: tasks_searches_path, method: :get do |form| %>
+  <div>
+    <%= form.label :query, style: "display: block" %>
+    <%= form.text_field :query %>
+  </div>
+
+  <div>
+    <%= form.submit "Search" %>
+  </div>
+<% end %>
