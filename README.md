@@ -2,23 +2,25 @@
 
 This service acts as the desktop web frontend for TaskMan, a lightweight task manager.
 
-## 
-
 It follows the Rails Way of development and setup, and my intent was to create a container-first setup for interop with the companion, backend service.
+
+## Requirements
+
+1. Docker
+1. Ruby 4.0 or higher
 
 ## Setup
 
-1. If you are new to Ruby/Rails, read [Getting Started with Rails](https://guides.rubyonrails.org/getting_started.html)
-1. [Install Ruby on Rails](https://guides.rubyonrails.org/install_ruby_on_rails.html)
+1. Ensure that the backend API service (siphon) is running on port 3001
 
 ## Running in development
 
-    bin/setup
-    bin/rails server
+1. Run `bin/setup`
+1. Run `bin/rails server`
 
 ## Testing
 
-    bin/rails test
+1. Run `bin/rails test`
 
 ## Architecture Decisions
 
