@@ -1,4 +1,6 @@
 Rails.application.routes.draw do
+  root "tasks#index"
+
   namespace :tasks do
     resources :searches, only: :index
   end
